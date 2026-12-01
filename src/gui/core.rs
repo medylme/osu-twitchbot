@@ -302,7 +302,7 @@ impl State {
             span::<String, Font>("get one")
                 .color(p.accent)
                 .underline(true)
-                .link("https://osu-twitchbot.dyl.blue/"),
+                .link("https://tools.dyl.blue/osu-twitchbot"),
         ]
         .size(12)
         .on_link_click(|_| Message::TokenHelpClicked);
@@ -1070,7 +1070,7 @@ impl State {
                 }
             }
             Message::TokenHelpClicked => {
-                let _ = open::that("https://osu-twitchbot.dyl.blue/");
+                let _ = open::that("https://tools.dyl.blue/osu-twitchbot");
             }
             Message::ConnectClicked => {
                 log_debug!(

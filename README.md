@@ -33,7 +33,7 @@ Command names, replies and the cooldown are all yours to change. See [Commands](
 ## Getting Started
 
 1. Download the [latest release](https://github.com/medylme/osu-twitchbot/releases/latest) and launch it; it detects your osu! instance automatically.
-2. Visit the [companion website](https://osu-twitchbot.dyl.blue/) to get your Twitch OAuth token.
+2. Visit the [companion website](https://tools.dyl.blue/osu-twitchbot) to get your Twitch OAuth token.
 3. Copy and enter your token, then press "Connect".
 4. Optionally, change the commands and their replies in the Commands tab.
 
