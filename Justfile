@@ -41,6 +41,36 @@ ci: check lint test
 pre-commit: fmt lint test
     @echo "Ready to commit"
 
+# versioning
+
+bump $level="patch":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    case "$level" in
+        major|minor|patch) ;;
+        *) echo "level must be major, minor or patch" >&2; exit 1 ;;
+    esac
+    old=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)
+    if [[ ! "$old" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+        echo "expected a major.minor.patch version, got $old" >&2
+        exit 1
+    fi
+    IFS=. read -r major minor patch <<< "$old"
+    case "$level" in
+        major) new="$((10#$major + 1)).0.0" ;;
+        minor) new="$major.$((10#$minor + 1)).0" ;;
+        patch) new="$major.$minor.$((10#$patch + 1))" ;;
+    esac
+    sed -i "0,/^version = \".*\"/s//version = \"$new\"/" Cargo.toml
+    cargo update --workspace --offline
+    echo "Bumped $old -> $new. Review both Cargo files and commit with your release notes."
+
+bump-patch: (bump "patch")
+
+bump-minor: (bump "minor")
+
+bump-major: (bump "major")
+
 # builds - dev
 
 build:

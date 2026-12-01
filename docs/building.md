@@ -46,3 +46,20 @@ just build     # Compile debug build
 ```
 
 Check out the Justfile for all other available commands.
+
+## Version bumps
+
+```bash
+just bump-patch  # 1.3.1 -> 1.3.2
+just bump-minor  # 1.3.1 -> 1.4.0
+just bump-major  # 1.3.1 -> 2.0.0
+```
+
+You can also use `just bump patch`, `just bump minor`, or `just bump major`;
+`just bump` defaults to patch. These update `Cargo.toml` and `Cargo.lock` locally,
+without committing, tagging, or pushing. Lockfile updates run offline and require
+the dependencies to be available in Cargo's local cache.
+
+Review and commit both files, putting the release notes in the commit body after
+a blank line. Tag that commit as `vX.Y.Z` and push the commit and tag when ready;
+the release workflow reads the tagged commit's body for GitHub and Discord.
