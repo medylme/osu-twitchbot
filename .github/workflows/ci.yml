@@ -7,6 +7,7 @@ on:
     branches: [main]
 
 env:
+  CARGO_PROFILE_DEV_DEBUG: 0
   TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
   GITHUB_LATEST_RELEASE_URL: https://api.github.com/repos/${{ github.repository }}/releases/latest
 
