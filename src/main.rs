@@ -47,32 +47,41 @@ const SINGLE_INSTANCE_PORT: u16 = 47727;
 pub const MIN_WINDOW_SIZE: iced::Size = iced::Size::new(620.0, 400.0);
 pub const MAX_WINDOW_SIZE: iced::Size = iced::Size::new(1000.0, 900.0);
 
-fn ensure_single_instance() -> bool {
+fn ensure_single_instance(wait_for_previous: bool) -> bool {
     use std::io::{ErrorKind, Write};
     use std::net::{TcpListener, TcpStream};
 
-    match TcpListener::bind(("127.0.0.1", SINGLE_INSTANCE_PORT)) {
-        Ok(listener) => {
-            std::thread::spawn(move || {
-                for stream in listener.incoming().flatten() {
-                    drop(stream);
-                    let _ = get_tray_event().0.clone().try_send(TrayEvent::OpenWindow);
-                }
-            });
-            true
-        }
-        Err(e) if e.kind() == ErrorKind::AddrInUse => {
-            if let Ok(mut stream) = TcpStream::connect(("127.0.0.1", SINGLE_INSTANCE_PORT)) {
-                let _ = stream.write_all(b"activate");
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+
+    loop {
+        match TcpListener::bind(("127.0.0.1", SINGLE_INSTANCE_PORT)) {
+            Ok(listener) => {
+                std::thread::spawn(move || {
+                    for stream in listener.incoming().flatten() {
+                        drop(stream);
+                        let _ = get_tray_event().0.clone().try_send(TrayEvent::OpenWindow);
+                    }
+                });
+                return true;
             }
-            false
+            Err(e) if e.kind() == ErrorKind::AddrInUse => {
+                if wait_for_previous && std::time::Instant::now() < deadline {
+                    std::thread::sleep(std::time::Duration::from_millis(100));
+                    continue;
+                }
+                if let Ok(mut stream) = TcpStream::connect(("127.0.0.1", SINGLE_INSTANCE_PORT)) {
+                    let _ = stream.write_all(b"activate");
+                }
+                return false;
+            }
+            Err(_) => return true,
         }
-        Err(_) => true,
     }
 }
 
 fn main() -> iced::Result {
-    if !ensure_single_instance() {
+    let restarted = updater::install::take_restart_marker();
+    if !ensure_single_instance(restarted) {
         return Ok(());
     }
 

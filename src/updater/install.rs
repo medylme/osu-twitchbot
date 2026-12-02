@@ -92,6 +92,17 @@ fn install_linux(current_exe: &Path, new_binary: &Path) -> Result<(), UpdateErro
     Ok(())
 }
 
+const RESTART_ENV: &str = "OSU_TWITCHBOT_RESTARTED";
+
+pub fn take_restart_marker() -> bool {
+    let restarted = std::env::var_os(RESTART_ENV).is_some();
+    if restarted {
+        // safety: called first thing in main, before any other thread exists
+        unsafe { std::env::remove_var(RESTART_ENV) };
+    }
+    restarted
+}
+
 pub fn restart_application() -> Result<(), UpdateError> {
     let current_exe = get_current_exe()?;
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -101,6 +112,7 @@ pub fn restart_application() -> Result<(), UpdateError> {
         use std::process::Command;
         Command::new(&current_exe)
             .args(&args)
+            .env(RESTART_ENV, "1")
             .spawn()
             .map_err(|e| UpdateError::Restart(e.to_string()))?;
         std::process::exit(0);
@@ -111,7 +123,10 @@ pub fn restart_application() -> Result<(), UpdateError> {
         use std::os::unix::process::CommandExt;
         use std::process::Command;
 
-        let err = Command::new(&current_exe).args(&args).exec();
+        let err = Command::new(&current_exe)
+            .args(&args)
+            .env(RESTART_ENV, "1")
+            .exec();
         Err(UpdateError::Restart(err.to_string()))
     }
 
