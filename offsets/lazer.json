@@ -1,4 +1,204 @@
 {
+  "2026.1211.1": {
+    "patterns": {
+      "base": "01 01 00 00 00 00 80 44 00 00 40 44"
+    },
+    "base": {
+      "external_link_opener": -36
+    },
+    "external_link_opener": {
+      "api": 536
+    },
+    "api_access": {
+      "game": 784,
+      "local_user_state": 872
+    },
+    "osu_game": {
+      "screen_stack": 1592,
+      "osu_logo": 1632
+    },
+    "screen_stack": {
+      "stack": 800
+    },
+    "osu_game_base": {
+      "beatmap": 1104,
+      "ruleset": 1112,
+      "storage": 1088,
+      "selected_mods": 1120,
+      "available_mods": 1128,
+      "api": 1080,
+      "realm": 1240,
+      "score_manager": 1024,
+      "leaderboard_manager": 1184
+    },
+    "player_loader": {
+      "leaderboard_manager": 1168
+    },
+    "song_select": {
+      "game_ref": 1032
+    },
+    "working_beatmap": {
+      "beatmap_info": 8
+    },
+    "beatmap_info": {
+      "online_id": 140,
+      "metadata": 48,
+      "difficulty_name": 24,
+      "status": 136,
+      "hash": 80
+    },
+    "beatmap_metadata": {
+      "title": 24,
+      "artist": 40,
+      "author": 56
+    },
+    "realm_user": {
+      "username": 24
+    },
+    "player": {
+      "score": 1160,
+      "api": 1016,
+      "score_manager": 1008
+    },
+    "score_info": {
+      "mods_json": 80
+    },
+    "storage": {
+      "base_path": 8
+    },
+    "wrapped_storage": {
+      "underlying_storage": 16
+    },
+    "ruleset_info": {
+      "online_id": 48
+    },
+    "local_user_state": {
+      "local_user": 512
+    },
+    "api_user": {
+      "id": 264,
+      "username": 8,
+      "statistics": 160
+    },
+    "user_statistics": {
+      "global_rank": 84,
+      "play_count": 56,
+      "accuracy": 40,
+      "level": 76,
+      "pp": 112
+    },
+    "editor": {
+      "api": 1096,
+      "realm": 960
+    },
+    "results_screen": {
+      "api": 1040
+    },
+    "osu_screen": {
+      "logo": 896
+    },
+    "game_base_vtable": 8005835816960
+  },
+  "2026.1201.0": {
+    "patterns": {
+      "base": "01 01 00 00 00 00 80 44 00 00 40 44"
+    },
+    "base": {
+      "external_link_opener": -36
+    },
+    "external_link_opener": {
+      "api": 536
+    },
+    "api_access": {
+      "game": 784,
+      "local_user_state": 872
+    },
+    "osu_game": {
+      "screen_stack": 1584,
+      "osu_logo": 1624
+    },
+    "screen_stack": {
+      "stack": 800
+    },
+    "osu_game_base": {
+      "beatmap": 1104,
+      "ruleset": 1112,
+      "storage": 1088,
+      "selected_mods": 1120,
+      "available_mods": 1128,
+      "api": 1080,
+      "realm": 1232,
+      "score_manager": 1024,
+      "leaderboard_manager": 1176
+    },
+    "player_loader": {
+      "leaderboard_manager": 1168
+    },
+    "song_select": {
+      "game_ref": 1032
+    },
+    "working_beatmap": {
+      "beatmap_info": 8
+    },
+    "beatmap_info": {
+      "online_id": 140,
+      "metadata": 48,
+      "difficulty_name": 24,
+      "status": 136,
+      "hash": 80
+    },
+    "beatmap_metadata": {
+      "title": 24,
+      "artist": 40,
+      "author": 56
+    },
+    "realm_user": {
+      "username": 24
+    },
+    "player": {
+      "score": 1152,
+      "api": 1008,
+      "score_manager": 1000
+    },
+    "score_info": {
+      "mods_json": 80
+    },
+    "storage": {
+      "base_path": 8
+    },
+    "wrapped_storage": {
+      "underlying_storage": 16
+    },
+    "ruleset_info": {
+      "online_id": 48
+    },
+    "local_user_state": {
+      "local_user": 512
+    },
+    "api_user": {
+      "id": 248,
+      "username": 8,
+      "statistics": 160
+    },
+    "user_statistics": {
+      "global_rank": 84,
+      "play_count": 56,
+      "accuracy": 40,
+      "level": 76,
+      "pp": 112
+    },
+    "editor": {
+      "api": 1096,
+      "realm": 960
+    },
+    "results_screen": {
+      "api": 1040
+    },
+    "osu_screen": {
+      "logo": 896
+    },
+    "game_base_vtable": 7971476078592
+  },
   "2026.1117.0": {
     "patterns": {
       "base": "01 01 00 00 00 00 80 44 00 00 40 44"

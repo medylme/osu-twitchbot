@@ -638,9 +638,10 @@ pub fn detect_lazer_version(exe_path: &Path) -> Option<String> {
     let version_end = content[version_start..].find("</version>")?;
     let version_str = &content[version_start..version_start + version_end];
 
+    // drop the release stream suffix (-lazer, -tachyon)
     let version = version_str
-        .strip_suffix("-lazer")
-        .unwrap_or(version_str)
+        .split_once('-')
+        .map_or(version_str, |(version, _)| version)
         .to_string();
 
     Some(version)
